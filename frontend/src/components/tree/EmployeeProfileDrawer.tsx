@@ -19,6 +19,7 @@ import {
   Eye,
   EyeOff,
   ChevronRight,
+  ShieldCheck,
 } from 'lucide-react';
 
 interface EmployeeProfileDrawerProps {
@@ -51,7 +52,11 @@ export const EmployeeProfileDrawer: React.FC<EmployeeProfileDrawerProps> = ({
 
   return (
     <div className="profile-drawer-overlay" onClick={onClose}>
-      <aside className="profile-drawer-container" onClick={(e) => e.stopPropagation()}>
+      <aside
+        className="profile-drawer-container"
+        onClick={(e) => e.stopPropagation()}
+        aria-label={`Profile details for ${employee.name}`}
+      >
         {/* Drawer Header */}
         <div className="drawer-header">
           <div className="drawer-header-left">
@@ -59,13 +64,13 @@ export const EmployeeProfileDrawer: React.FC<EmployeeProfileDrawerProps> = ({
               {employee.isRoot ? <Crown size={18} /> : employee.isManager ? <Users size={18} /> : <User size={18} />}
             </div>
             <div className="drawer-title-group">
-              <h3 className="drawer-name">{employee.name}</h3>
+              <h3 className="drawer-name" title={employee.name}>{employee.name}</h3>
               <div className="drawer-tags">
                 <span className="drawer-id-badge">{employee.id}</span>
                 {employee.isRoot ? (
                   <Badge variant="amber" size="sm">Root Executive</Badge>
                 ) : employee.isManager ? (
-                  <Badge variant="purple" size="sm">Manager</Badge>
+                  <Badge variant="primary" size="sm">Manager</Badge>
                 ) : (
                   <Badge variant="neutral" size="sm">Individual Contributor</Badge>
                 )}
@@ -73,30 +78,35 @@ export const EmployeeProfileDrawer: React.FC<EmployeeProfileDrawerProps> = ({
             </div>
           </div>
 
-          <button className="drawer-close-btn" onClick={onClose} aria-label="Close drawer">
-            <X size={18} />
+          <button
+            className="drawer-close-btn"
+            onClick={onClose}
+            aria-label="Close profile drawer"
+            title="Close sidebar (ESC)"
+          >
+            <X size={16} />
           </button>
         </div>
 
         {/* Drawer Scrollable Body */}
         <div className="drawer-body">
-          {/* Action Row */}
+          {/* Quick Actions Bar */}
           <div className="drawer-quick-actions">
             <button
               className={`drawer-action-pill ${isFocused ? 'active' : ''}`}
               onClick={() => onToggleFocus(employee.id)}
-              title={isFocused ? 'Exit focus mode' : 'Focus only on this employee & subordinates'}
+              title={isFocused ? 'Exit focus mode (Show full organization)' : 'Focus only on this employee & subordinates'}
             >
-              {isFocused ? <EyeOff size={14} /> : <Eye size={14} />}
+              {isFocused ? <EyeOff size={13} /> : <Eye size={13} />}
               <span>{isFocused ? 'Exit Focus' : 'Focus Subtree'}</span>
             </button>
 
             <button
               className="drawer-action-pill"
               onClick={() => onOpenAddModal(employee)}
-              title="Add a new direct report under this employee"
+              title={`Add a new direct report under ${employee.name}`}
             >
-              <Plus size={14} />
+              <Plus size={13} />
               <span>Add Report</span>
             </button>
 
@@ -105,113 +115,146 @@ export const EmployeeProfileDrawer: React.FC<EmployeeProfileDrawerProps> = ({
               onClick={() => onOpenEditModal(employee)}
               title="Edit employee details"
             >
-              <Edit2 size={14} />
-              <span>Edit</span>
+              <Edit2 size={13} />
+              <span>Edit Details</span>
             </button>
           </div>
 
-          {/* Details Section */}
+          {/* Professional Information Section */}
           <div className="drawer-section">
-            <h4 className="section-title">Professional Information</h4>
+            <div className="drawer-section-header">
+              <h4 className="drawer-section-title">Professional Information</h4>
+            </div>
             <div className="drawer-info-grid">
-              <div className="info-item">
+              <div className="drawer-info-row">
                 <span className="info-label">Designation</span>
-                <span className="info-value primary">{employee.designation}</span>
+                <span className="info-value highlight">{employee.designation}</span>
               </div>
-              <div className="info-item">
+              <div className="drawer-info-row">
                 <span className="info-label">Department</span>
                 <span className="info-value">
                   <Building size={13} className="info-icon" />
                   {employee.department}
                 </span>
               </div>
-              <div className="info-item">
+              <div className="drawer-info-row">
                 <span className="info-label">Email Address</span>
-                <span className="info-value">
+                <span className="info-value mono" title={employee.email}>
                   <Mail size={13} className="info-icon" />
                   {employee.email || '—'}
                 </span>
               </div>
-              <div className="info-item">
+              <div className="drawer-info-row">
                 <span className="info-label">Joining Date</span>
                 <span className="info-value">
                   <Calendar size={13} className="info-icon" />
                   {employee.joiningDate || '—'}
                 </span>
               </div>
-              <div className="info-item">
+              <div className="drawer-info-row">
                 <span className="info-label">Hierarchy Level</span>
                 <span className="info-value">
                   <Layers size={13} className="info-icon" />
-                  Level {employee.depth} (depth from root)
+                  Level {employee.depth} {employee.isRoot ? '(Root)' : `(depth from root)`}
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Reporting Chain: Manager */}
+          {/* Reporting Structure: Reports To */}
           <div className="drawer-section">
-            <h4 className="section-title">Reports To</h4>
-            {employee.managerId ? (
+            <div className="drawer-section-header">
+              <h4 className="drawer-section-title">Reports To</h4>
+            </div>
+            {employee.isRoot ? (
+              <div className="root-reporting-banner">
+                <div className="root-banner-icon-box">
+                  <Crown size={15} />
+                </div>
+                <div className="root-banner-text">
+                  <span className="root-banner-title">Top of Organization Hierarchy</span>
+                  <span className="root-banner-desc">Reports to Board of Directors · Root Executive</span>
+                </div>
+              </div>
+            ) : employee.managerId ? (
               <div
                 className="manager-card-link"
                 onClick={() => onSelectEmployeeById(employee.managerId!)}
-                title="Click to view manager profile"
+                title={`Click to select manager ${employee.managerName || employee.managerId}`}
+                role="button"
+                tabIndex={0}
               >
-                <div className="manager-info">
-                  <span className="manager-name">{employee.managerName || employee.managerId}</span>
-                  <span className="manager-id">{employee.managerId}</span>
+                <div className="manager-card-avatar">
+                  <Users size={14} />
                 </div>
-                <ChevronRight size={16} className="manager-arrow" />
+                <div className="manager-card-info">
+                  <div className="manager-name-row">
+                    <span className="manager-name">{employee.managerName || employee.managerId}</span>
+                    <span className="manager-id-pill">{employee.managerId}</span>
+                  </div>
+                  <span className="manager-role">Reporting Manager</span>
+                </div>
+                <ChevronRight size={15} className="manager-arrow" />
               </div>
             ) : (
-              <div className="no-manager-banner">
-                <span>Top of the Organization (No reporting manager)</span>
+              <div className="empty-reports-banner">
+                <span>No reporting manager recorded</span>
               </div>
             )}
           </div>
 
-          {/* Subordinates: Direct Reports */}
+          {/* Reporting Structure: Direct Reports */}
           <div className="drawer-section">
-            <div className="section-header-flex">
-              <h4 className="section-title">Direct Reports</h4>
-              <span className="reports-counter">
+            <div className="drawer-section-header">
+              <h4 className="drawer-section-title">Direct Reports</h4>
+              <span className="reports-counter-badge">
                 {employee.directReports ? employee.directReports.length : 0}
               </span>
             </div>
 
             {employee.directReports && employee.directReports.length > 0 ? (
-              <ul className="reports-list">
+              <div className="reports-list">
                 {employee.directReports.map((report) => (
-                  <li
+                  <div
                     key={report.id}
-                    className="report-item"
+                    className="report-item-card"
                     onClick={() => onSelectEmployeeById(report.id)}
-                    title={`Click to view ${report.name}`}
+                    title={`Click to select and highlight ${report.name}`}
+                    role="button"
+                    tabIndex={0}
                   >
-                    <div className="report-info">
-                      <span className="report-name">{report.name}</span>
+                    <div className="report-item-avatar">
+                      <User size={13} />
+                    </div>
+                    <div className="report-item-info">
+                      <div className="report-item-top">
+                        <span className="report-name">{report.name}</span>
+                        <span className="report-id-pill">{report.id}</span>
+                      </div>
                       <span className="report-role">{report.designation}</span>
                     </div>
-                    <span className="report-id">{report.id}</span>
-                  </li>
+                    <ChevronRight size={14} className="report-arrow" />
+                  </div>
                 ))}
-              </ul>
+              </div>
             ) : (
               <div className="empty-reports-banner">
-                <span>No direct reports (Leaf Node)</span>
+                <User size={13} className="empty-reports-icon" />
+                <span>Individual Contributor · No direct reports</span>
               </div>
             )}
           </div>
 
-          {/* Destructive / Structural Operations */}
+          {/* Organization Structure Actions */}
           <div className="drawer-section danger-boundary">
-            <h4 className="section-title">Organization Structure Actions</h4>
+            <div className="drawer-section-header">
+              <h4 className="drawer-section-title">Organization Structure Actions</h4>
+            </div>
             <div className="structural-actions-list">
               <Button
                 variant="secondary"
                 size="sm"
-                leftIcon={<ArrowRightLeft size={14} />}
+                leftIcon={<ArrowRightLeft size={13} />}
                 onClick={() => onOpenTransferModal(employee)}
                 disabled={!canTransfer}
                 title={!canTransfer ? 'Root employee cannot be transferred' : 'Transfer to a new manager'}
@@ -222,12 +265,12 @@ export const EmployeeProfileDrawer: React.FC<EmployeeProfileDrawerProps> = ({
               <Button
                 variant="danger"
                 size="sm"
-                leftIcon={<Trash2 size={14} />}
+                leftIcon={<Trash2 size={13} />}
                 onClick={() => onOpenDeleteModal(employee)}
                 disabled={!canDelete}
                 title={
                   employee.isRoot
-                    ? 'Root employee cannot be deleted'
+                    ? 'Root employee is permanently protected from deletion'
                     : employee.isManager
                     ? 'Delete manager (choose Subtree Cascade or Senior Report Promotion)'
                     : 'Delete leaf employee'
@@ -236,20 +279,19 @@ export const EmployeeProfileDrawer: React.FC<EmployeeProfileDrawerProps> = ({
                 Delete Employee
               </Button>
             </div>
-            {employee.isRoot && (
-              <p className="restriction-notice">
-                * The root executive (CEO) is permanently protected from deletion.
-              </p>
-            )}
-            {employee.isManager && (
-              <p className="restriction-notice">
-                * Deleting a manager opens succession options: Subtree Cascade or Senior Promotion.
-              </p>
-            )}
+            {employee.isRoot ? (
+              <div className="restriction-notice protected">
+                <ShieldCheck size={13} className="restriction-icon" />
+                <span>The Root Executive (CEO) is permanently protected from deletion and transfer.</span>
+              </div>
+            ) : employee.isManager ? (
+              <div className="restriction-notice">
+                <span>* Deleting a manager opens succession options: Subtree Cascade or Senior Promotion.</span>
+              </div>
+            ) : null}
           </div>
         </div>
       </aside>
     </div>
   );
 };
-

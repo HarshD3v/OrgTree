@@ -1,27 +1,30 @@
 /* OrgTree Monochrome AMOLED Glass Employee Node Card */
 
 .org-node-card {
-  width: 236px;
-  background-color: #141414;
+  width: 240px;
+  background-color: rgba(18, 18, 20, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 10px;
   padding: 10px 12px;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
   user-select: none;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-sizing: border-box;
 }
 
 .org-node-card:hover {
-  background-color: #191919;
-  border-color: rgba(255, 255, 255, 0.22);
-  z-index: 5;
-  transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  background-color: rgba(26, 26, 30, 0.88);
+  border-color: rgba(255, 255, 255, 0.24);
+  z-index: 20;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 /* Distinct Hierarchical Left Accents */
@@ -37,36 +40,53 @@
   border-left: 3px solid rgba(255, 255, 255, 0.2);
 }
 
-/* Selected State */
+/* Primary Selected State (Single-Clicked Node) */
 .org-node-card.node-selected {
   border-color: #78A6FF;
-  background-color: #181C24;
-  box-shadow: 0 0 0 1px #78A6FF, 0 10px 28px rgba(120, 166, 255, 0.28);
-  z-index: 10;
+  background-color: rgba(20, 28, 44, 0.94);
+  box-shadow: 0 0 0 1px #78A6FF, 0 8px 32px rgba(120, 166, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  z-index: 30;
+  transform: translateY(-1px);
 }
 
-/* Highlighted Branch Node */
-.org-node-card.node-highlighted {
+/* Subtree Descendant Node (In Selected Employee's Hierarchy) */
+.org-node-card.node-descendant {
   border-color: rgba(120, 166, 255, 0.65);
-  background-color: #171A21;
+  background-color: rgba(18, 24, 36, 0.86);
+  box-shadow: 0 6px 22px rgba(120, 166, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  z-index: 15;
 }
 
 /* Direct Report Distinction */
 .org-node-card.node-direct-report {
   border-color: rgba(120, 166, 255, 0.85);
-  box-shadow: 0 0 12px rgba(120, 166, 255, 0.18);
+  box-shadow: 0 6px 24px rgba(120, 166, 255, 0.22), inset 0 1px 0 rgba(120, 166, 255, 0.3);
+}
+
+/* Ancestor Reporting Path (Path from Selected Node up to Root) */
+.org-node-card.node-ancestor {
+  border-color: rgba(255, 255, 255, 0.35);
+  background-color: rgba(24, 24, 28, 0.88);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  z-index: 12;
 }
 
 /* Dimmed State for Unrelated Branches */
 .org-node-card.node-dimmed {
-  opacity: 0.32;
+  opacity: 0.35;
   filter: grayscale(40%);
-  transition: opacity 0.25s ease, filter 0.25s ease;
+  transition: opacity 0.22s ease, filter 0.22s ease;
 }
 
 .org-node-card.node-dimmed:hover {
   opacity: 0.85;
   filter: grayscale(0%);
+}
+
+/* Focused Subtree Mode */
+.org-node-card.node-focused {
+  border-color: #E6AC52;
+  box-shadow: 0 0 0 1px #E6AC52, 0 8px 30px rgba(230, 172, 82, 0.3);
 }
 
 /* Card Header */
@@ -78,9 +98,9 @@
 }
 
 .node-avatar {
-  width: 22px;
-  height: 22px;
-  border-radius: 5px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -91,18 +111,21 @@
 
 .avatar-root {
   color: #E6AC52;
-  background-color: rgba(230, 172, 82, 0.12);
-  border-color: rgba(230, 172, 82, 0.25);
+  background-color: rgba(230, 172, 82, 0.14);
+  border-color: rgba(230, 172, 82, 0.35);
+  box-shadow: 0 0 8px rgba(230, 172, 82, 0.2);
 }
 
 .avatar-manager {
   color: #78A6FF;
-  background-color: rgba(120, 166, 255, 0.12);
-  border-color: rgba(120, 166, 255, 0.25);
+  background-color: rgba(120, 166, 255, 0.14);
+  border-color: rgba(120, 166, 255, 0.3);
 }
 
 .avatar-leaf {
-  color: #999999;
+  color: #B5B5B5;
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
 .node-header-badges {
@@ -120,12 +143,13 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 1.5px 6px;
   border-radius: 4px;
+  letter-spacing: 0.02em;
 }
 
 .node-tag {
   font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   padding: 1.5px 5px;
   border-radius: 3px;
   line-height: 1;
@@ -134,13 +158,13 @@
 .node-tag.root {
   background-color: rgba(230, 172, 82, 0.15);
   color: #E6AC52;
-  border: 1px solid rgba(230, 172, 82, 0.3);
+  border: 1px solid rgba(230, 172, 82, 0.35);
 }
 
 .node-tag.direct {
   background-color: rgba(120, 166, 255, 0.15);
   color: #78A6FF;
-  border: 1px solid rgba(120, 166, 255, 0.3);
+  border: 1px solid rgba(120, 166, 255, 0.35);
 }
 
 /* Card Body */
@@ -154,29 +178,34 @@
 .node-name {
   font-size: 13px;
   font-weight: 600;
-  color: #F5F5F5;
+  color: #FFFFFF;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   margin: 0;
+  line-height: 1.25;
 }
 
 .node-designation {
   font-size: 11.5px;
+  font-weight: 500;
   color: #B5B5B5;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   margin: 0;
+  line-height: 1.25;
 }
 
 .node-dept-tag {
   font-size: 10px;
+  font-weight: 500;
   color: #777777;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-top: 1px;
+  margin-top: 2px;
+  letter-spacing: 0.02em;
 }
 
 /* Card Footer */
@@ -199,20 +228,27 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
   padding: 3px 7px;
   font-size: 10.5px;
+  font-weight: 500;
   color: #A0A0A0;
   cursor: pointer;
   transition: all var(--transition-fast);
 }
 
 .node-collapse-btn:hover {
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: rgba(255, 255, 255, 0.08);
   color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.node-collapse-btn.collapsed {
+  background-color: rgba(120, 166, 255, 0.1);
+  border-color: rgba(120, 166, 255, 0.25);
+  color: #78A6FF;
 }
 
 .node-add-btn {
@@ -222,7 +258,7 @@
   width: 20px;
   height: 20px;
   border-radius: 4px;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: #A0A0A0;
   cursor: pointer;
@@ -230,28 +266,35 @@
 }
 
 .node-add-btn:hover {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(120, 166, 255, 0.12);
   color: #78A6FF;
   border-color: rgba(120, 166, 255, 0.35);
 }
 
 .node-leaf-label {
   font-size: 10px;
+  font-weight: 500;
   color: #666666;
+  letter-spacing: 0.02em;
 }
 
 /* Handles */
 .org-handle {
   width: 7px !important;
   height: 7px !important;
-  background: #444A56 !important;
+  background: #3E4451 !important;
   border: 1.5px solid #141414 !important;
   border-radius: 50% !important;
   transition: all var(--transition-fast);
 }
 
 .org-node-card.node-selected .org-handle,
-.org-node-card.node-highlighted .org-handle {
+.org-node-card.node-descendant .org-handle {
   background: #78A6FF !important;
-  box-shadow: 0 0 6px rgba(120, 166, 255, 0.6);
+  box-shadow: 0 0 6px rgba(120, 166, 255, 0.7);
+}
+
+.org-node-card.node-ancestor .org-handle {
+  background: #C4C4C4 !important;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
 }

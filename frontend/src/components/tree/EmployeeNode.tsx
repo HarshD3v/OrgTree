@@ -13,14 +13,16 @@ export const EmployeeNode = memo(({ data, selected }: NodeProps) => {
     isCollapsed,
     isFocused,
     isSelected,
-    isHighlighted,
+    isDescendant,
     isDirectReport,
+    isAncestor,
     isDimmed,
     childCount,
     direction = 'TB',
     onToggleCollapse,
     onAddReport,
     onSelectEmployee,
+    onDoubleClickEmployee,
   } = nodeData;
 
   const isHorizontal = direction === 'LR';
@@ -28,6 +30,13 @@ export const EmployeeNode = memo(({ data, selected }: NodeProps) => {
   const handleCardClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     onSelectEmployee(employee);
+  };
+
+  const handleCardDoubleClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (onDoubleClickEmployee) {
+      onDoubleClickEmployee(employee);
+    }
   };
 
   const handleAddClick = (e: React.MouseEvent) => {
@@ -42,14 +51,16 @@ export const EmployeeNode = memo(({ data, selected }: NodeProps) => {
 
   return (
     <div
-      className={`org-node-card ${isRoot ? 'node-root' : ''} ${
-        isManager ? 'node-manager' : 'node-leaf'
-      } ${isSelected || selected ? 'node-selected' : ''} ${
-        isHighlighted ? 'node-highlighted' : ''
-      } ${isDirectReport ? 'node-direct-report' : ''} ${
+      className={`org-node-card ${isRoot ? 'node-root' : isManager ? 'node-manager' : 'node-leaf'} ${
+        isSelected || selected ? 'node-selected' : ''
+      } ${isDescendant ? 'node-descendant' : ''} ${
+        isDirectReport ? 'node-direct-report' : ''
+      } ${isAncestor ? 'node-ancestor' : ''} ${
         isDimmed ? 'node-dimmed' : ''
       } ${isFocused ? 'node-focused' : ''}`}
       onClick={handleCardClick}
+      onDoubleClick={handleCardDoubleClick}
+      title={`${employee.name} · ${employee.designation} (Single-click to highlight subtree, double-click for details)`}
     >
       {/* Target handle: Incoming edge from manager */}
       {!isRoot && (
@@ -97,6 +108,7 @@ export const EmployeeNode = memo(({ data, selected }: NodeProps) => {
             <button
               className={`node-collapse-btn ${isCollapsed ? 'collapsed' : ''}`}
               onClick={handleToggleClick}
+              onDoubleClick={(e) => e.stopPropagation()}
               title={isCollapsed ? 'Expand branch' : 'Collapse branch'}
             >
               {isCollapsed ? <ChevronRight size={11} /> : <ChevronDown size={11} />}
@@ -106,6 +118,7 @@ export const EmployeeNode = memo(({ data, selected }: NodeProps) => {
             <button
               className="node-add-btn"
               onClick={handleAddClick}
+              onDoubleClick={(e) => e.stopPropagation()}
               title={`Add direct report under ${employee.name}`}
               aria-label={`Add direct report under ${employee.name}`}
             >
