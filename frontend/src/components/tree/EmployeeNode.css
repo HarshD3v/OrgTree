@@ -1,0 +1,257 @@
+/* OrgTree Monochrome AMOLED Glass Employee Node Card */
+
+.org-node-card {
+  width: 236px;
+  background-color: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.org-node-card:hover {
+  background-color: #191919;
+  border-color: rgba(255, 255, 255, 0.22);
+  z-index: 5;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Distinct Hierarchical Left Accents */
+.org-node-card.node-root {
+  border-left: 3px solid #E6AC52;
+}
+
+.org-node-card.node-manager:not(.node-root) {
+  border-left: 3px solid #78A6FF;
+}
+
+.org-node-card.node-leaf {
+  border-left: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Selected State */
+.org-node-card.node-selected {
+  border-color: #78A6FF;
+  background-color: #181C24;
+  box-shadow: 0 0 0 1px #78A6FF, 0 10px 28px rgba(120, 166, 255, 0.28);
+  z-index: 10;
+}
+
+/* Highlighted Branch Node */
+.org-node-card.node-highlighted {
+  border-color: rgba(120, 166, 255, 0.65);
+  background-color: #171A21;
+}
+
+/* Direct Report Distinction */
+.org-node-card.node-direct-report {
+  border-color: rgba(120, 166, 255, 0.85);
+  box-shadow: 0 0 12px rgba(120, 166, 255, 0.18);
+}
+
+/* Dimmed State for Unrelated Branches */
+.org-node-card.node-dimmed {
+  opacity: 0.32;
+  filter: grayscale(40%);
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+.org-node-card.node-dimmed:hover {
+  opacity: 0.85;
+  filter: grayscale(0%);
+}
+
+/* Card Header */
+.node-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.node-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.avatar-root {
+  color: #E6AC52;
+  background-color: rgba(230, 172, 82, 0.12);
+  border-color: rgba(230, 172, 82, 0.25);
+}
+
+.avatar-manager {
+  color: #78A6FF;
+  background-color: rgba(120, 166, 255, 0.12);
+  border-color: rgba(120, 166, 255, 0.25);
+}
+
+.avatar-leaf {
+  color: #999999;
+}
+
+.node-header-badges {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.node-id-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: #A0A0A0;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1.5px 6px;
+  border-radius: 4px;
+}
+
+.node-tag {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 1.5px 5px;
+  border-radius: 3px;
+  line-height: 1;
+}
+
+.node-tag.root {
+  background-color: rgba(230, 172, 82, 0.15);
+  color: #E6AC52;
+  border: 1px solid rgba(230, 172, 82, 0.3);
+}
+
+.node-tag.direct {
+  background-color: rgba(120, 166, 255, 0.15);
+  color: #78A6FF;
+  border: 1px solid rgba(120, 166, 255, 0.3);
+}
+
+/* Card Body */
+.node-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+
+.node-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #F5F5F5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+.node-designation {
+  font-size: 11.5px;
+  color: #B5B5B5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+.node-dept-tag {
+  font-size: 10px;
+  color: #777777;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+/* Card Footer */
+.node-card-footer {
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.node-manager-controls {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.node-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 3px 7px;
+  font-size: 10.5px;
+  color: #A0A0A0;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.node-collapse-btn:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.node-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #A0A0A0;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.node-add-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #78A6FF;
+  border-color: rgba(120, 166, 255, 0.35);
+}
+
+.node-leaf-label {
+  font-size: 10px;
+  color: #666666;
+}
+
+/* Handles */
+.org-handle {
+  width: 7px !important;
+  height: 7px !important;
+  background: #444A56 !important;
+  border: 1.5px solid #141414 !important;
+  border-radius: 50% !important;
+  transition: all var(--transition-fast);
+}
+
+.org-node-card.node-selected .org-handle,
+.org-node-card.node-highlighted .org-handle {
+  background: #78A6FF !important;
+  box-shadow: 0 0 6px rgba(120, 166, 255, 0.6);
+}

@@ -1,0 +1,186 @@
+/* OrgTree Monochrome AMOLED Glass Settings Page */
+
+.settings-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 24px 32px;
+  box-sizing: border-box;
+}
+
+.settings-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settings-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.settings-subtitle {
+  font-size: 12.5px;
+  color: #888888;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 16px;
+}
+
+.settings-card {
+  background-color: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.settings-card.full-width {
+  grid-column: 1 / -1;
+}
+
+.card-header-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title-group h3 {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.header-icon.cyan,
+.header-icon.blue {
+  color: #78A6FF;
+}
+
+.header-icon.silver,
+.header-icon.purple {
+  color: #D8D8D8;
+}
+
+.header-icon.green {
+  color: #36C98A;
+}
+
+.header-icon.red {
+  color: #E36D72;
+}
+
+/* Diagnostics */
+.diagnostics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.diag-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  font-size: 12.5px;
+}
+
+.diag-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.diag-label {
+  color: #888888;
+}
+
+.diag-val {
+  color: #E0E0E0;
+  font-weight: 500;
+}
+
+.diag-val.mono {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+/* Settings Form Controls */
+.settings-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0 16px 0;
+}
+
+.form-label,
+.settings-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #B5B5B5;
+}
+
+.form-input,
+.settings-input {
+  width: 100%;
+  height: 32px;
+  padding: 0 12px;
+  background-color: #0E0E0E;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  color: #F5F5F5;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  outline: none;
+  transition: all var(--transition-fast);
+}
+
+.form-input:focus,
+.settings-input:focus {
+  border-color: rgba(120, 166, 255, 0.5);
+  background-color: #141414;
+}
+
+.settings-hint {
+  font-size: 11px;
+  color: #777777;
+}
+
+/* Reset Confirmation Modal inside Settings */
+.reset-confirm-box {
+  padding: 14px;
+  background-color: rgba(227, 109, 114, 0.08);
+  border: 1px solid rgba(227, 109, 114, 0.25);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.reset-confirm-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #FF8F94;
+}
+
+.reset-confirm-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

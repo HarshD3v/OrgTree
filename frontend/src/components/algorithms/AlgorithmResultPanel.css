@@ -1,0 +1,203 @@
+/* OrgTree AlgorithmResultPanel · AMOLED Glass Execution Results */
+
+.algo-result-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.result-glass-card {
+  background-color: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.result-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.result-card-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #888888;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.result-card-counter {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #999999;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.copy-result-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  padding: 2.5px 8px;
+  font-size: 11px;
+  color: #B5B5B5;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.copy-result-btn:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+  color: #FFFFFF;
+}
+
+.copy-result-btn.copied {
+  color: #36C98A;
+  border-color: rgba(54, 201, 138, 0.35);
+}
+
+/* Search Status Banner */
+.search-status-banner {
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.search-status-banner.searching {
+  background-color: rgba(120, 166, 255, 0.08);
+  border: 1px solid rgba(120, 166, 255, 0.22);
+  color: #B5B5B5;
+}
+
+.search-status-banner.found {
+  background-color: rgba(54, 201, 138, 0.12);
+  border: 1px solid rgba(54, 201, 138, 0.3);
+  color: #36C98A;
+}
+
+.search-status-banner.not-found {
+  background-color: rgba(227, 109, 114, 0.12);
+  border: 1px solid rgba(227, 109, 114, 0.3);
+  color: #FF8F94;
+}
+
+/* Sequence Container */
+.sequence-flow-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  background-color: #0E0E0E;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  min-height: 90px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.sequence-empty-hint {
+  font-size: 12px;
+  color: #666666;
+  font-style: italic;
+  padding: 8px 0;
+}
+
+.sequence-node-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.node-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2.5px 7px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #B5B5B5;
+  transition: all var(--transition-fast);
+}
+
+.node-chip.is-current {
+  background-color: #78A6FF;
+  border-color: #78A6FF;
+  color: #050505;
+  font-weight: 700;
+  box-shadow: 0 0 8px rgba(120, 166, 255, 0.6);
+  transform: scale(1.05);
+}
+
+.node-chip.is-found {
+  background-color: #36C98A;
+  border-color: #36C98A;
+  color: #050505;
+  font-weight: 700;
+  box-shadow: 0 0 8px rgba(54, 201, 138, 0.6);
+}
+
+.sequence-arrow {
+  color: #555555;
+  font-size: 11px;
+}
+
+/* Complexity Table */
+.complexity-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.complexity-table th {
+  text-align: left;
+  padding: 6px 8px;
+  color: #777777;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.complexity-table td {
+  padding: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  color: #B5B5B5;
+}
+
+.complexity-value {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: #F5F5F5;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.complexity-note {
+  font-size: 11px;
+  color: #777777;
+  font-style: italic;
+  padding-top: 8px !important;
+}

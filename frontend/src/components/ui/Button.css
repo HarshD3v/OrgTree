@@ -1,0 +1,141 @@
+/* OrgTree Monochrome AMOLED Glass Button Component */
+
+.org-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  user-select: none;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.org-btn:disabled,
+.org-btn.is-loading {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Sizing Scale */
+.org-btn-sm {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+}
+
+.org-btn-md {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 13px;
+  border-radius: var(--radius-md);
+}
+
+.org-btn-lg {
+  height: 42px;
+  padding: 0 20px;
+  font-size: 14px;
+  border-radius: var(--radius-md);
+}
+
+/* Variants */
+
+/* Primary: Off-white / Silver Surface with dark text (High Contrast & Clean) */
+.org-btn-primary {
+  background: #F5F5F5;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #050505;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.org-btn-primary:hover:not(:disabled) {
+  background: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.15);
+  transform: translateY(-0.5px);
+}
+
+.org-btn-primary:active:not(:disabled) {
+  background: #E5E5E5;
+  transform: translateY(0);
+}
+
+/* Secondary: Dark Translucent Glass */
+.org-btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-primary);
+  color: var(--text-primary);
+  backdrop-filter: blur(8px);
+}
+
+.org-btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--border-hover);
+  color: #FFFFFF;
+}
+
+.org-btn-secondary:active:not(:disabled) {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Outline: Subtle wireframe */
+.org-btn-outline {
+  background: transparent;
+  border: 1px solid var(--border-primary);
+  color: var(--text-secondary);
+}
+
+.org-btn-outline:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+/* Ghost: Seamless */
+.org-btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.org-btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+/* Danger */
+.org-btn-danger {
+  background: rgba(227, 109, 114, 0.12);
+  border: 1px solid rgba(227, 109, 114, 0.28);
+  color: var(--color-error);
+}
+
+.org-btn-danger:hover:not(:disabled) {
+  background: rgba(227, 109, 114, 0.2);
+  border-color: rgba(227, 109, 114, 0.45);
+  color: #FF8F94;
+}
+
+/* Pill utility */
+.org-btn-pill {
+  border-radius: var(--radius-pill);
+}
+
+/* Icon alignments */
+.org-btn .btn-icon-left {
+  display: inline-flex;
+  align-items: center;
+}
+
+.org-btn .btn-icon-right {
+  display: inline-flex;
+  align-items: center;
+}

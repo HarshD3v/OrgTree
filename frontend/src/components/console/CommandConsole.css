@@ -1,0 +1,316 @@
+/* OrgTree Monochrome AMOLED Glass Command Console · Native macOS Terminal Aesthetic */
+
+.command-console-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #070707;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  height: 100%;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+}
+
+/* macOS Title Bar */
+.console-header {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  background-color: #121212;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  user-select: none;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* macOS Traffic Lights Window Controls */
+.macos-traffic-lights {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 70px;
+}
+
+.traffic-light {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+  cursor: default;
+}
+
+.light-red {
+  background-color: #FF5F56;
+  border: 1px solid #E0443E;
+}
+
+.light-yellow {
+  background-color: #FFBD2E;
+  border: 1px solid #DEA123;
+}
+
+.light-green {
+  background-color: #27C93F;
+  border: 1px solid #1AAB29;
+}
+
+.console-title-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #B5B5B5;
+  font-size: 12px;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.terminal-title-icon {
+  color: #777777;
+}
+
+.console-title-text {
+  font-family: var(--font-mono);
+  color: #B5B5B5;
+}
+
+.console-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2.5px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #B5B5B5;
+}
+
+.status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #555555;
+}
+
+.status-pill.online .status-dot {
+  background-color: #36C98A;
+  box-shadow: 0 0 6px rgba(54, 201, 138, 0.6);
+}
+
+.console-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 5px;
+  color: #888888;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.console-btn:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Quick Action Chips Bar */
+.console-chips-bar {
+  padding: 8px 14px;
+  background-color: #0C0C0C;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.chips-label {
+  font-size: 10.5px;
+  color: #666666;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+}
+
+.cmd-chip {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  color: #A0A0A0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.cmd-chip:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Logs Scroll Window */
+.console-window {
+  flex: 1;
+  padding: 16px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background-color: #070707;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.console-log-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  word-break: break-word;
+}
+
+.log-timestamp {
+  color: #555555;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.log-cmd {
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.prompt-symbol {
+  color: #36C98A;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.cmd-text {
+  color: #FFFFFF;
+}
+
+.log-tree {
+  font-family: var(--font-mono);
+  white-space: pre;
+  color: #D8D8D8;
+  line-height: 1.35;
+  background-color: #0A0A0A;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 10px 14px;
+  border-radius: 6px;
+  overflow-x: auto;
+  width: 100%;
+}
+
+.log-success {
+  color: #36C98A;
+}
+
+.log-error {
+  color: #E36D72;
+}
+
+.log-warning {
+  color: #E6AC52;
+}
+
+.log-info {
+  color: #B5B5B5;
+}
+
+/* Integrated Prompt & Input Line at bottom of logs */
+.console-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background-color: #0A0A0A;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.input-prompt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.prompt-user {
+  color: #36C98A;
+}
+
+.prompt-path {
+  color: #78A6FF;
+}
+
+.input-field-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.console-input-field {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  caret-color: #78A6FF;
+}
+
+/* Terminal Hints Footer */
+.console-footer-hints {
+  padding: 6px 18px;
+  background-color: #0E0E0E;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #666666;
+  font-family: var(--font-sans);
+}
+
+.hint-keys {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.key-badge {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #888888;
+  margin-right: 4px;
+}

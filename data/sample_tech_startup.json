@@ -1,0 +1,81 @@
+{
+  "employees": [
+    {
+      "department": "Executive",
+      "designation": "Chief Executive Officer",
+      "email": "elena@orgtree.io",
+      "id": "E001",
+      "joiningDate": "2019-03-01",
+      "managerId": null,
+      "name": "Dr. Elena Rostova"
+    },
+    {
+      "department": "Engineering",
+      "designation": "VP of Engineering",
+      "email": "marcus@orgtree.io",
+      "id": "E002",
+      "joiningDate": "2019-06-15",
+      "managerId": "E001",
+      "name": "Marcus Vance"
+    },
+    {
+      "department": "Product",
+      "designation": "VP of Product",
+      "email": "sarah@orgtree.io",
+      "id": "E003",
+      "joiningDate": "2020-01-10",
+      "managerId": "E001",
+      "name": "Sarah Lin"
+    },
+    {
+      "department": "Human Resources",
+      "designation": "VP of People Operations",
+      "email": "devon@orgtree.io",
+      "id": "E004",
+      "joiningDate": "2020-04-01",
+      "managerId": "E001",
+      "name": "Devon Cole"
+    },
+    {
+      "department": "Engineering",
+      "designation": "Staff Backend Architect",
+      "email": "alex@orgtree.io",
+      "id": "E005",
+      "joiningDate": "2020-08-01",
+      "managerId": "E002",
+      "name": "Alex Mercer"
+    },
+    {
+      "department": "Engineering",
+      "designation": "Frontend Engineering Lead",
+      "email": "maya@orgtree.io",
+      "id": "E006",
+      "joiningDate": "2021-02-15",
+      "managerId": "E002",
+      "name": "Maya Patel"
+    },
+    {
+      "department": "Engineering",
+      "designation": "Senior UI/UX Engineer",
+      "email": "leo@orgtree.io",
+      "id": "E007",
+      "joiningDate": "2021-09-01",
+      "managerId": "E006",
+      "name": "Leo Chen"
+    },
+    {
+      "department": "Engineering",
+      "designation": "Junior Frontend Developer",
+      "email": "zoe@orgtree.io",
+      "id": "E008",
+      "joiningDate": "2022-03-15",
+      "managerId": "E006",
+      "name": "Zoe Adams"
+    }
+  ],
+  "name": "Tech Startup Sample Organization",
+  "rootId": "E001",
+  "savedAt": "2026-11-03T21:20:25Z",
+  "totalEmployees": 8,
+  "version": "1.0"
+}

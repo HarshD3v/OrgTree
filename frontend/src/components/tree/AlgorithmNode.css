@@ -1,0 +1,166 @@
+/* OrgTree Monochrome AMOLED Glass Algorithm Node Component */
+
+.algo-node-card {
+  width: 216px;
+  background-color: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-fast);
+  position: relative;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  user-select: none;
+}
+
+/* Distinct Statuses */
+.algo-node-card.status-unvisited {
+  opacity: 0.45;
+}
+
+.algo-node-card.status-current {
+  opacity: 1;
+  border-color: #78A6FF;
+  background-color: #1A202C;
+  box-shadow: 0 0 0 1px #78A6FF, 0 8px 24px rgba(120, 166, 255, 0.35);
+  z-index: 10;
+}
+
+.algo-node-card.status-visited {
+  opacity: 0.95;
+  border-color: rgba(54, 201, 138, 0.35);
+  background-color: rgba(54, 201, 138, 0.08);
+}
+
+.algo-node-card.status-queued {
+  opacity: 1;
+  border-color: rgba(120, 166, 255, 0.4);
+  background-color: rgba(120, 166, 255, 0.08);
+}
+
+.algo-node-card.status-stacked {
+  opacity: 1;
+  border-color: rgba(230, 172, 82, 0.4);
+  background-color: rgba(230, 172, 82, 0.08);
+}
+
+.algo-node-card.status-found {
+  opacity: 1;
+  border-color: #36C98A;
+  background-color: rgba(54, 201, 138, 0.16);
+  box-shadow: 0 0 0 1px #36C98A, 0 8px 24px rgba(54, 201, 138, 0.35);
+  z-index: 15;
+}
+
+.algo-node-card.status-target {
+  opacity: 1;
+  border-color: #E6AC52;
+  border-style: dashed;
+}
+
+/* Header */
+.algo-node-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.algo-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.algo-icon.root { color: #E6AC52; }
+.algo-icon.manager { color: #78A6FF; }
+.algo-icon.leaf { color: #888888; }
+
+.algo-id-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: #B5B5B5;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.algo-status-tag {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.algo-status-tag.current {
+  background-color: #78A6FF;
+  color: #050505;
+}
+
+.algo-status-tag.visited {
+  background-color: rgba(54, 201, 138, 0.2);
+  color: #36C98A;
+}
+
+.algo-status-tag.queued {
+  background-color: rgba(120, 166, 255, 0.2);
+  color: #78A6FF;
+}
+
+.algo-status-tag.stacked {
+  background-color: rgba(230, 172, 82, 0.2);
+  color: #E6AC52;
+}
+
+.algo-status-tag.found {
+  background-color: #36C98A;
+  color: #050505;
+}
+
+/* Body */
+.algo-node-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.algo-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #F5F5F5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+.algo-designation {
+  font-size: 11px;
+  color: #888888;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+/* Handles */
+.algo-handle {
+  width: 7px !important;
+  height: 7px !important;
+  background: #444A56 !important;
+  border: 1.5px solid #141414 !important;
+  border-radius: 50% !important;
+}
+
+.algo-node-card.status-current .algo-handle,
+.algo-node-card.status-found .algo-handle {
+  background: #78A6FF !important;
+}

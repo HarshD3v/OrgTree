@@ -1,0 +1,295 @@
+/* OrgTree Monochrome AMOLED Glass Sidebar */
+
+.org-sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  transition: width var(--transition-normal);
+  user-select: none;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.org-sidebar.collapsed {
+  width: var(--sidebar-collapsed-width);
+}
+
+/* Brand Header */
+.sidebar-brand {
+  height: 56px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand-logo-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.brand-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background-color: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-svg-logo {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.brand-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  overflow: hidden;
+}
+
+.brand-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+
+.brand-tag {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #888888;
+}
+
+.brand-collapse-toggle {
+  background: transparent;
+  border: none;
+  color: #777777;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.brand-collapse-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+}
+
+/* Dataset Switcher Card */
+.sidebar-dataset-card-wrap {
+  padding: 12px 12px 6px 12px;
+}
+
+.sidebar-dataset-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-primary);
+  border-radius: 9px;
+  cursor: pointer;
+  text-align: left;
+  transition: all var(--transition-fast);
+  color: var(--text-primary);
+}
+
+.sidebar-dataset-card:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.dataset-card-icon-wrap {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #D8D8D8;
+  flex-shrink: 0;
+}
+
+.dataset-card-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.dataset-card-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #F0F0F0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dataset-card-sub {
+  font-size: 10px;
+  color: #777777;
+  white-space: nowrap;
+}
+
+.dataset-card-arrow {
+  color: #555555;
+  flex-shrink: 0;
+}
+
+.sidebar-dataset-card:hover .dataset-card-arrow {
+  color: #B5B5B5;
+}
+
+/* Navigation Section */
+.sidebar-nav {
+  flex: 1;
+  padding: 10px 10px 0 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.nav-group-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #666666;
+  padding: 6px 8px 8px 8px;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nav-list-item {
+  width: 100%;
+}
+
+.nav-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8.5px 12px;
+  border-radius: 8px;
+  background-color: transparent;
+  border: 1px solid transparent;
+  color: #A0A0A0;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.nav-button:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: #FFFFFF;
+}
+
+.nav-button.active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #888888;
+  transition: color var(--transition-fast);
+}
+
+.nav-button:hover .nav-icon {
+  color: #D8D8D8;
+}
+
+.nav-button.active .nav-icon {
+  color: #FFFFFF;
+}
+
+.nav-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 
+   VERY IMPORTANT: SIDEBAR BOTTOM
+   Strictly plain AMOLED black. No decorative waves, artwork or gradients.
+*/
+.sidebar-footer {
+  padding: 12px 10px;
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-sidebar);
+}
+
+.collapse-toggle-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px;
+  background-color: transparent;
+  border: none;
+  border-radius: 6px;
+  color: #666666;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  transition: all var(--transition-fast);
+}
+
+.collapse-toggle-btn:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: #B5B5B5;
+}
+
+/* Collapsed Mode Adjustments */
+.org-sidebar.collapsed .sidebar-brand {
+  justify-content: center;
+  padding: 0 8px;
+}
+
+.org-sidebar.collapsed .brand-collapse-toggle {
+  display: none;
+}
+
+.org-sidebar.collapsed .sidebar-dataset-card {
+  justify-content: center;
+  padding: 8px;
+}
+
+.org-sidebar.collapsed .nav-button {
+  justify-content: center;
+  padding: 9px;
+}

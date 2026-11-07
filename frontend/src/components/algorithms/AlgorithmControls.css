@@ -1,0 +1,165 @@
+/* OrgTree Monochrome AMOLED Glass Algorithm Controls */
+
+.algo-controls-card {
+  background-color: rgba(20, 20, 20, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.algo-controls-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.playback-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  color: #B5B5B5;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  transition: all var(--transition-fast);
+}
+
+.ctrl-btn:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+.ctrl-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.ctrl-btn.icon-btn {
+  width: 28px;
+  padding: 0;
+}
+
+.ctrl-btn.play-pause-btn {
+  padding: 0 12px;
+  font-weight: 600;
+  background-color: #F5F5F5;
+  border-color: #FFFFFF;
+  color: #080808;
+}
+
+.ctrl-btn.play-pause-btn:hover:not(:disabled) {
+  background-color: #FFFFFF;
+  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.25);
+}
+
+.ctrl-btn.play-pause-btn.is-playing {
+  background-color: rgba(120, 166, 255, 0.18);
+  border-color: rgba(120, 166, 255, 0.4);
+  color: #78A6FF;
+}
+
+/* Speed Selector */
+.speed-selector-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.speed-label {
+  font-size: 11px;
+  color: #777777;
+}
+
+.speed-pills {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background-color: #0E0E0E;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.speed-pill {
+  height: 22px;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  border: none;
+  color: #777777;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.speed-pill:hover {
+  color: #FFFFFF;
+}
+
+.speed-pill.active {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+/* Scrubber Bottom Row */
+.algo-controls-bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.step-counter-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #888888;
+  white-space: nowrap;
+}
+
+.step-counter-text strong {
+  color: #F5F5F5;
+}
+
+.step-slider {
+  flex: 1;
+  height: 4px;
+  -webkit-appearance: none;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.step-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #F5F5F5;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.step-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}

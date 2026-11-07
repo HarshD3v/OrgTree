@@ -1,0 +1,70 @@
+/* OrgTree Monochrome AMOLED Glass OrgChart Page */
+
+.org-chart-page-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  padding: 16px 20px;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.org-flow-wrapper {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  background-color: #050505;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.org-chart-empty-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 480px;
+}
+
+/* React Flow MiniMap & Controls Dark Styling */
+.org-flow-minimap {
+  background-color: rgba(18, 18, 18, 0.85) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) !important;
+}
+
+.org-flow-controls {
+  background-color: rgba(18, 18, 18, 0.85) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) !important;
+  overflow: hidden;
+}
+
+.org-flow-controls button {
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #B5B5B5 !important;
+  fill: #B5B5B5 !important;
+  transition: all var(--transition-fast) !important;
+}
+
+.org-flow-controls button:last-child {
+  border-bottom: none !important;
+}
+
+.org-flow-controls button:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #FFFFFF !important;
+  fill: #FFFFFF !important;
+}
