@@ -29,6 +29,8 @@ interface OrgChartToolbarProps {
   onToggleDirection: () => void;
   focusEmployee: Employee | null;
   onClearFocus: () => void;
+  selectedEmployee: Employee | null;
+  onClearSelection: () => void;
   onSelectSearchEmployee: (emp: Employee) => void;
   onExpandAll: () => void;
   onCollapseAll: () => void;
@@ -45,6 +47,8 @@ export const OrgChartToolbar: React.FC<OrgChartToolbarProps> = ({
   onToggleDirection,
   focusEmployee,
   onClearFocus,
+  selectedEmployee,
+  onClearSelection,
   onSelectSearchEmployee,
   onExpandAll,
   onCollapseAll,
@@ -103,7 +107,7 @@ export const OrgChartToolbar: React.FC<OrgChartToolbarProps> = ({
       {/* Left: Search input & live results */}
       <div className="toolbar-search-section" ref={dropdownRef}>
         <div className="search-input-wrapper">
-          <Search size={15} className="search-icon" />
+          <Search size={14} className="search-icon" />
           <input
             type="text"
             className="search-input"
@@ -111,6 +115,7 @@ export const OrgChartToolbar: React.FC<OrgChartToolbarProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             onFocus={() => searchQuery.trim() && setIsDropdownOpen(true)}
+            aria-label="Search employees"
           />
           {searchQuery && (
             <button
@@ -120,6 +125,7 @@ export const OrgChartToolbar: React.FC<OrgChartToolbarProps> = ({
                 setIsDropdownOpen(false);
               }}
               title="Clear search"
+              aria-label="Clear search query"
             >
               <X size={13} />
             </button>
@@ -159,23 +165,43 @@ export const OrgChartToolbar: React.FC<OrgChartToolbarProps> = ({
         )}
       </div>
 
-      {/* Focus View Banner (if active) */}
-      {focusEmployee && (
-        <div className="toolbar-focus-pill">
-          <Eye size={13} className="focus-pill-icon" />
-          <span className="focus-pill-text">
-            Subtree: <strong>{focusEmployee.name}</strong>
-          </span>
-          <button
-            className="focus-pill-close"
-            onClick={onClearFocus}
-            title="Exit Focus View (Show Full Organization)"
-          >
-            <EyeOff size={13} />
-            <span>Full Org</span>
-          </button>
-        </div>
-      )}
+      {/* Middle: Contextual Status Pills (Focus Mode & Subtree Highlight) */}
+      <div className="toolbar-middle-section">
+        {focusEmployee && (
+          <div className="toolbar-focus-pill">
+            <Eye size={13} className="focus-pill-icon" />
+            <span className="focus-pill-text">
+              Focused: <strong>{focusEmployee.name}</strong>
+            </span>
+            <button
+              className="focus-pill-close"
+              onClick={onClearFocus}
+              title="Exit Focus View (Show Full Organization)"
+            >
+              <EyeOff size={12} />
+              <span>Full Org</span>
+            </button>
+          </div>
+        )}
+
+        {selectedEmployee && (
+          <div className="toolbar-selection-pill">
+            <span className="selection-pill-dot" />
+            <span className="selection-pill-text">
+              Subtree: <strong>{selectedEmployee.name}</strong>
+            </span>
+            <button
+              className="selection-pill-clear"
+              onClick={onClearSelection}
+              title="Clear subtree highlight (Restore normal view)"
+              aria-label="Clear highlight"
+            >
+              <X size={12} />
+              <span>Clear Highlight</span>
+            </button>
+          </div>
+        )}
+      </div>
 
       {/* Right: Controls & Actions */}
       <div className="toolbar-controls-section">
@@ -186,17 +212,17 @@ export const OrgChartToolbar: React.FC<OrgChartToolbarProps> = ({
           title={allCollapsed ? 'Expand All Branches' : 'Collapse All Branches'}
           aria-label={allCollapsed ? 'Expand All Branches' : 'Collapse All Branches'}
         >
-          {allCollapsed ? <UnfoldVertical size={16} /> : <FoldVertical size={16} />}
+          {allCollapsed ? <UnfoldVertical size={15} /> : <FoldVertical size={15} />}
         </button>
 
         {/* Layout Direction */}
         <button
           className="toolbar-icon-btn"
           onClick={onToggleDirection}
-          title={direction === 'TB' ? 'Switch to Horizontal Layout' : 'Switch to Vertical Layout'}
+          title={direction === 'TB' ? 'Switch to Horizontal Layout (Left-to-Right)' : 'Switch to Vertical Layout (Top-to-Bottom)'}
           aria-label="Toggle layout direction"
         >
-          {direction === 'TB' ? <ArrowLeftRight size={16} /> : <ArrowDownUp size={16} />}
+          {direction === 'TB' ? <ArrowLeftRight size={15} /> : <ArrowDownUp size={15} />}
         </button>
 
         <div className="toolbar-divider" />
@@ -208,7 +234,7 @@ export const OrgChartToolbar: React.FC<OrgChartToolbarProps> = ({
           title="Zoom In"
           aria-label="Zoom in"
         >
-          <ZoomIn size={16} />
+          <ZoomIn size={15} />
         </button>
 
         <button
@@ -217,25 +243,25 @@ export const OrgChartToolbar: React.FC<OrgChartToolbarProps> = ({
           title="Zoom Out"
           aria-label="Zoom out"
         >
-          <ZoomOut size={16} />
+          <ZoomOut size={15} />
         </button>
 
         <button
           className="toolbar-icon-btn"
           onClick={onFitView}
-          title="Fit to Screen"
+          title="Fit Hierarchy to Screen"
           aria-label="Fit to screen"
         >
-          <Maximize2 size={16} />
+          <Maximize2 size={15} />
         </button>
 
         <button
           className="toolbar-icon-btn"
           onClick={onResetView}
-          title="Reset View"
+          title="Reset View and Clear Highlights"
           aria-label="Reset view"
         >
-          <RotateCcw size={16} />
+          <RotateCcw size={15} />
         </button>
 
         <div className="toolbar-divider" />
@@ -244,8 +270,9 @@ export const OrgChartToolbar: React.FC<OrgChartToolbarProps> = ({
         <Button
           variant="primary"
           size="sm"
-          leftIcon={<Plus size={15} />}
+          leftIcon={<Plus size={14} />}
           onClick={onAddEmployee}
+          title="Add a new employee to organization"
         >
           Add Employee
         </Button>

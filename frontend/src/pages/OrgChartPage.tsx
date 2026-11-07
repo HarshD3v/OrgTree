@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import {
   ReactFlow,
   Background,
@@ -45,8 +45,14 @@ const OrgChartCanvas: React.FC = () => {
   const [direction, setDirection] = useState<'TB' | 'LR'>('TB');
   const [collapsedIds, setCollapsedIds] = useState<Set<string>>(new Set());
   const [focusRootId, setFocusRootId] = useState<string | null>(null);
+
+  // Selection & Sidebar State (Decoupled: single-click highlights subtree, double-click opens sidebar)
   const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(null);
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+
+  // Cache Dagre positions so single-click highlight changes don't cause layout jumps
+  const positionsRef = useRef<Map<string, { x: number; y: number }>>(new Map());
 
   // Modal States
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -105,13 +111,20 @@ const OrgChartCanvas: React.FC = () => {
     setIsAddModalOpen(true);
   }, []);
 
-  // Select employee (opens profile drawer)
+  // Single-Click: Select employee and visually highlight their organizational subtree (does not open sidebar)
   const handleSelectEmployee = useCallback((emp: Employee) => {
     setSelectedEmployee(emp);
     setHighlightedId(emp.id);
   }, []);
 
-  // Select by ID (from drawer links)
+  // Double-Click: Open employee information sidebar while preserving selection
+  const handleDoubleClickEmployee = useCallback((emp: Employee) => {
+    setSelectedEmployee(emp);
+    setHighlightedId(emp.id);
+    setIsDrawerOpen(true);
+  }, []);
+
+  // Select by ID (from drawer links: manager or direct report)
   const handleSelectEmployeeById = useCallback(
     (id: string) => {
       const emp = employeeMap.get(id);
@@ -122,7 +135,7 @@ const OrgChartCanvas: React.FC = () => {
         // Center on node if visible
         const node = reactFlow.getNode(id);
         if (node) {
-          reactFlow.setCenter(node.position.x + 130, node.position.y + 55, {
+          reactFlow.setCenter(node.position.x + 120, node.position.y + 50, {
             zoom: 1.1,
             duration: 600,
           });
@@ -131,6 +144,17 @@ const OrgChartCanvas: React.FC = () => {
     },
     [employeeMap, reactFlow],
   );
+
+  // Close profile drawer while preserving selected employee and subtree highlights
+  const handleCloseDrawer = useCallback(() => {
+    setIsDrawerOpen(false);
+  }, []);
+
+  // Clear subtree highlight and restore normal view
+  const handleClearSelection = useCallback(() => {
+    setSelectedEmployee(null);
+    setHighlightedId(null);
+  }, []);
 
   // Toggle Focus Subtree
   const handleToggleFocus = useCallback((id: string) => {
@@ -158,7 +182,7 @@ const OrgChartCanvas: React.FC = () => {
         return next;
       });
 
-      // 2. Select and highlight
+      // 2. Select and highlight subtree
       setSelectedEmployee(emp);
       setHighlightedId(emp.id);
 
@@ -166,7 +190,7 @@ const OrgChartCanvas: React.FC = () => {
       setTimeout(() => {
         const targetNode = reactFlow.getNode(emp.id);
         if (targetNode) {
-          reactFlow.setCenter(targetNode.position.x + 130, targetNode.position.y + 55, {
+          reactFlow.setCenter(targetNode.position.x + 120, targetNode.position.y + 50, {
             zoom: 1.25,
             duration: 800,
           });
@@ -176,15 +200,29 @@ const OrgChartCanvas: React.FC = () => {
     [employeeMap, reactFlow],
   );
 
-  // Recalculate Dagre Layout
+  // Structural fingerprint to re-run Dagre positioning only when structure changes
+  const structureFingerprint = useMemo(() => {
+    return `${direction}-${focusRootId || 'all'}-${Array.from(collapsedIds).sort().join(',')}-${employees.map((e) => e.id).join(',')}`;
+  }, [direction, focusRootId, collapsedIds, employees]);
+
+  const lastFingerprintRef = useRef<string>('');
+
+  // Recalculate Layout with Dagre position caching
   const updateLayout = useCallback(() => {
     if (employees.length === 0) {
       setNodes([]);
       setEdges([]);
+      positionsRef.current.clear();
       return;
     }
 
-    const { nodes: layoutNodes, edges: layoutEdges } = calculateDagreLayout(
+    const structureChanged = lastFingerprintRef.current !== structureFingerprint;
+    if (structureChanged) {
+      lastFingerprintRef.current = structureFingerprint;
+      positionsRef.current.clear();
+    }
+
+    const { nodes: layoutNodes, edges: layoutEdges, positions } = calculateDagreLayout(
       employees,
       {
         direction,
@@ -197,10 +235,13 @@ const OrgChartCanvas: React.FC = () => {
         onToggleCollapse: handleToggleCollapse,
         onAddReport: handleAddReport,
         onSelectEmployee: handleSelectEmployee,
+        onDoubleClickEmployee: handleDoubleClickEmployee,
         onFocusSubtree: handleToggleFocus,
       },
+      positionsRef.current.size > 0 ? positionsRef.current : null,
     );
 
+    positionsRef.current = positions;
     setNodes(layoutNodes);
     setEdges(layoutEdges);
   }, [
@@ -208,11 +249,13 @@ const OrgChartCanvas: React.FC = () => {
     direction,
     collapsedIds,
     focusRootId,
+    structureFingerprint,
     selectedEmployee?.id,
     highlightedId,
     handleToggleCollapse,
     handleAddReport,
     handleSelectEmployee,
+    handleDoubleClickEmployee,
     handleToggleFocus,
     setNodes,
     setEdges,
@@ -222,11 +265,11 @@ const OrgChartCanvas: React.FC = () => {
     updateLayout();
   }, [updateLayout]);
 
-  // Fit view on initial load
+  // Fit view on initial load and when layout structure changes
   useEffect(() => {
     if (nodes.length > 0) {
       const timer = setTimeout(() => {
-        reactFlow.fitView({ padding: 0.25, duration: 600 });
+        reactFlow.fitView({ padding: 0.2, duration: 600 });
       }, 150);
       return () => clearTimeout(timer);
     }
@@ -239,7 +282,7 @@ const OrgChartCanvas: React.FC = () => {
         <EmptyState
           icon={<Network size={36} />}
           badge="No Organization Loaded"
-          badgeVariant="cyan"
+          badgeVariant="amber"
           title="Organization Chart Visualizer"
           description="Load the sample tech startup or create a new rooted tree to visualize reporting structures, explore subtrees, and manage employees."
           action={
@@ -268,18 +311,22 @@ const OrgChartCanvas: React.FC = () => {
           setAddModalManager(null);
           setIsAddModalOpen(true);
         }}
-        onFitView={() => reactFlow.fitView({ padding: 0.25, duration: 600 })}
+        onFitView={() => reactFlow.fitView({ padding: 0.2, duration: 600 })}
         onZoomIn={() => reactFlow.zoomIn({ duration: 300 })}
         onZoomOut={() => reactFlow.zoomOut({ duration: 300 })}
         onResetView={() => {
           reactFlow.setViewport({ x: 50, y: 50, zoom: 1 }, { duration: 600 });
           setFocusRootId(null);
+          setSelectedEmployee(null);
           setHighlightedId(null);
+          setIsDrawerOpen(false);
         }}
         direction={direction}
         onToggleDirection={() => setDirection((d) => (d === 'TB' ? 'LR' : 'TB'))}
         focusEmployee={focusEmp}
         onClearFocus={() => setFocusRootId(null)}
+        selectedEmployee={selectedEmployee}
+        onClearSelection={handleClearSelection}
         onSelectSearchEmployee={handleSelectSearchEmployee}
         onExpandAll={handleExpandAll}
         onCollapseAll={handleCollapseAll}
@@ -296,18 +343,20 @@ const OrgChartCanvas: React.FC = () => {
           nodeTypes={nodeTypes}
           nodesDraggable={true}
           nodesConnectable={false}
-          elementsSelectable={true}
+          elementsSelectable={false}
           fitView
           minZoom={0.2}
           maxZoom={2.5}
           proOptions={{ hideAttribution: true }}
           onPaneClick={() => {
-            setHighlightedId(null);
+            // Click empty canvas: clear selection and restore normal appearance
+            handleClearSelection();
+            setIsDrawerOpen(false);
           }}
         >
           <Background
             variant={BackgroundVariant.Dots}
-            gap={18}
+            gap={20}
             size={1.1}
             color="rgba(255, 255, 255, 0.05)"
           />
@@ -316,39 +365,41 @@ const OrgChartCanvas: React.FC = () => {
             className="org-flow-minimap"
             nodeColor={(n) => {
               const data = n.data as any;
-              if (data?.isRoot) return '#D97706';
-              if (data?.isManager) return '#6C9EFF';
-              return '#4A5059';
+              if (data?.isRoot) return '#E6AC52';
+              if (data?.isManager) return '#78A6FF';
+              return '#444A56';
             }}
-            maskColor="rgba(17, 19, 21, 0.85)"
+            maskColor="rgba(8, 8, 10, 0.85)"
           />
         </ReactFlow>
       </div>
 
-      {/* Employee Profile Drawer */}
-      <EmployeeProfileDrawer
-        employee={selectedEmployee}
-        onClose={() => setSelectedEmployee(null)}
-        onSelectEmployeeById={handleSelectEmployeeById}
-        onOpenAddModal={(mgr) => {
-          setAddModalManager(mgr);
-          setIsAddModalOpen(true);
-        }}
-        onOpenEditModal={(emp) => {
-          setEditModalEmployee(emp);
-          setIsEditModalOpen(true);
-        }}
-        onOpenTransferModal={(emp) => {
-          setTransferModalEmployee(emp);
-          setIsTransferModalOpen(true);
-        }}
-        onOpenDeleteModal={(emp) => {
-          setDeleteModalEmployee(emp);
-          setIsDeleteModalOpen(true);
-        }}
-        isFocused={focusRootId === selectedEmployee?.id}
-        onToggleFocus={handleToggleFocus}
-      />
+      {/* Employee Profile Drawer (Double-Click Triggered) */}
+      {isDrawerOpen && selectedEmployee && (
+        <EmployeeProfileDrawer
+          employee={selectedEmployee}
+          onClose={handleCloseDrawer}
+          onSelectEmployeeById={handleSelectEmployeeById}
+          onOpenAddModal={(mgr) => {
+            setAddModalManager(mgr);
+            setIsAddModalOpen(true);
+          }}
+          onOpenEditModal={(emp) => {
+            setEditModalEmployee(emp);
+            setIsEditModalOpen(true);
+          }}
+          onOpenTransferModal={(emp) => {
+            setTransferModalEmployee(emp);
+            setIsTransferModalOpen(true);
+          }}
+          onOpenDeleteModal={(emp) => {
+            setDeleteModalEmployee(emp);
+            setIsDeleteModalOpen(true);
+          }}
+          isFocused={focusRootId === selectedEmployee?.id}
+          onToggleFocus={handleToggleFocus}
+        />
+      )}
 
       {/* Employee Management Modals */}
       <AddEmployeeModal
@@ -390,6 +441,7 @@ const OrgChartCanvas: React.FC = () => {
         onEmployeeDeleted={async (deletedId) => {
           if (selectedEmployee?.id === deletedId) {
             setSelectedEmployee(null);
+            setIsDrawerOpen(false);
           }
           await refreshOrganization();
         }}
